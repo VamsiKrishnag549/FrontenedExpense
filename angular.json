@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "FrontenedExpense": {
+    "expense-frontend": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "development": {
-              "buildTarget": "FrontenedExpense:build:development"
+              "buildTarget": "expense-frontend:build:development"
             },
             "production": {
-              "buildTarget": "FrontenedExpense:build:production"
+              "buildTarget": "expense-frontend:build:production"
             }
           },
           "defaultConfiguration": "development"
@@ -78,5 +78,6 @@
     }
   }
 }
+
 
 
