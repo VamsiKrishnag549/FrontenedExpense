@@ -1,0 +1,120 @@
+vk's world
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>📅 Monthly Expense Tracker</h1>
+    <p>Track expenses and get monthly reports via email</p>
+  </div>
+
+  <!-- EMAIL BAR -->
+  <div class="email-bar">
+    <span>✉ Set up your email to receive monthly expense reports automatically</span>
+    <button class="setup-btn" (click)="openEmailSetup()">Setup Email</button>
+  </div>
+
+  <!-- EMAIL SETUP BOX -->
+  <div class="email-setup-box" *ngIf="showEmailSetup">
+    <h3>📧 Email Setup</h3>
+
+    <input
+      type="email"
+      placeholder="your.email@example.com"
+      [(ngModel)]="email"
+    />
+
+    <div class="email-actions">
+      <button class="save" (click)="saveEmail()">Save Email</button>
+      <button class="cancel" (click)="closeEmailSetup()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- MONTH NAV -->
+  <div class="month-nav">
+    <button (click)="prevMonth()">&lt;</button>
+    <strong>{{ monthLabel }}</strong>
+    <button (click)="nextMonth()">&gt;</button>
+  </div>
+
+  <!-- ADD EXPENSE -->
+  <app-add-expense
+    [viewMonth]="viewMonth"
+    [viewYear]="viewYear"
+    (expenseAdded)="onExpenseAdded($event)">
+  </app-add-expense>
+
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="card green">
+      <p>Total for {{ monthLabel.split(' ')[0] }}</p>
+      <h2>₹{{ total | number:'1.2-2' }}</h2>
+    </div>
+
+    <div class="card blue">
+      <p>Weekend Total</p>
+      <h2>₹{{ weekendTotal | number:'1.2-2' }}</h2>
+      <small>{{ weekendPercent | number:'1.1-1' }}% of total</small>
+    </div>
+
+    <div class="card purple">
+      <p>Weekday Total</p>
+      <h2>₹{{ weekdayTotal | number:'1.2-2' }}</h2>
+      <small>{{ weekdayPercent | number:'1.1-1' }}% of total</small>
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+ <!-- ACTION BUTTONS -->
+<div class="actions">
+  <button class="btn email-btn" (click)="sendEmailReport()">
+    <span class="icon">✉</span>
+    <span>Email Report</span>
+  </button>
+
+  <button
+    class="btn download-btn"
+    (click)="downloadExcel()"
+    [disabled]="isDownloading">
+    ⬇ Download Excel
+  </button>
+</div>
+
+
+  <!-- ANALYSIS -->
+  
+
+  <!-- WEEKEND ANALYSIS -->
+<div class="analysis">
+  <h3>📊 Weekend Expense Analysis</h3>
+
+  <!-- No weekend expenses -->
+  <p *ngIf="weekendExpenses.length === 0" style="text-align: center;">
+    No weekend expenses for {{ monthLabel.split(' ')[0] }}
+  </p>
+
+  <!-- Weekend expense list -->
+  <div *ngIf="weekendExpenses.length > 0" class="weekend-list">
+    <div *ngFor="let e of weekendExpenses" class="weekend-item">
+      <div>
+        <strong>{{ e.category }}</strong>
+        <div class="date">{{ e.date }}</div>
+        <div *ngIf="e.description">{{ e.description }}</div>
+      </div>
+
+      <div class="amount">₹{{ e.amount }}</div>
+    </div>
+  </div>
+</div>
+
+
+
+
+  <!-- EXPENSE LIST -->
+  <app-expense-list
+    [expenses]="expenses"
+    [monthLabel]="monthLabel"
+    (deleteExpense)="onDeleteExpense($event)"
+    (editExpense)="onEditExpense($event)">
+  </app-expense-list>
+
+</div>

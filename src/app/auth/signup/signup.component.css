@@ -1,0 +1,56 @@
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 8px;
+  margin: 8px 0;
+  box-sizing: border-box;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #125aa0;
+}
+
+.signup-container {
+  max-width: 350px;
+  margin: 80px auto;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.15);
+  background: rgb(239, 112, 90);
+  text-align: center;
+}
+
+
+
+.auth-header {
+  background: linear-gradient(135deg, #7f3cff, #2563eb);
+  color: white;
+  padding: 40px 30px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.auth-header h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.auth-header p {
+  margin-top: 8px;
+  font-size: 15px;
+  opacity: 0.9;
+}

@@ -1,0 +1,25 @@
+<div class="add-expense-card">
+  <h3>➕ Add Expense</h3>
+
+  <label>Date</label>
+<input
+  type="date"
+  [(ngModel)]="date"
+  [min]="minDate"
+  [max]="maxDate"
+/>
+
+
+  <label>Category</label>
+  <select [(ngModel)]="category">
+    <option *ngFor="let c of categories">{{ c }}</option>
+  </select>
+
+  <label>Amount (₹)</label>
+  <input type="number" [(ngModel)]="amount" placeholder="0.00" />
+
+  <label>Description</label>
+  <input type="text" [(ngModel)]="description" placeholder="Optional" />
+
+  <button (click)="addExpense()">＋ Add Expense</button>
+</div>

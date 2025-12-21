@@ -1,0 +1,29 @@
+<div class="expense-list">
+  <!-- <h3>Expenses for {{ expenses[0]?.date | slice:0:7 }}</h3> -->
+  <h3>Expenses for {{ monthLabel }}</h3>
+
+  <p *ngIf="expenses.length === 0" class="empty">
+    No expenses for this month yet
+  </p>
+
+  <div *ngFor="let e of expenses" class="expense-item">
+
+    <div class="left">
+      <strong>{{ e.category }}</strong>
+      <span *ngIf="e.isWeekend" class="tag">Weekend</span>
+
+      <div class="date">{{ e.date }}</div>
+      <div class="desc" *ngIf="e.description">{{ e.description }}</div>
+    </div>
+
+    <div class="right">
+      <div class="amount">₹{{ e.amount }}</div>
+
+      <div class="icons">
+        <button (click)="onEdit(e)">✏️</button>
+        <button (click)="onDelete(e.id)">🗑️</button>
+      </div>
+    </div>
+
+  </div>
+</div>
