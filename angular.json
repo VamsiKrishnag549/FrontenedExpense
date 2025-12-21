@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "development": {
-              "buildTarget": "expense-frontend:build:development"
+              "buildTarget": "FrontenedExpense:build:development"
             },
             "production": {
-              "buildTarget": "expense-frontend:build:production"
+              "buildTarget": "FrontenedExpense:build:production"
             }
           },
           "defaultConfiguration": "development"
@@ -78,4 +78,5 @@
     }
   }
 }
+
 
