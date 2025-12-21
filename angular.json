@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "expense-frontend": {
+    "FrontenedExpense": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -78,3 +78,4 @@
     }
   }
 }
+
